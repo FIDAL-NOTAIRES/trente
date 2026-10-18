@@ -2221,6 +2221,7 @@ function chargerControle(){
   try { etat.controle = JSON.parse(localStorage.getItem(CLE_ANALYSES())) || {}; } catch(e){ etat.controle = {}; }
   Object.entries(etat.controle).forEach(([num, c]) => { if(c.valide && c.analyse) etat.analyses[num] = c.analyse; });
   const n = Object.values(etat.controle).filter(c => c.valide).length;
+  etat.repriseAFaire = n > 0;   // reprise (18/10/2026) : portefeuille déjà commencé, on se replace sur le premier immeuble restant
   if(n) noter(`${n} analyse(s) validée(s) retrouvée(s) sur ce poste pour ce portefeuille.`, "analyse");
 }
 function sauverControle(){
@@ -2472,7 +2473,7 @@ function dessinerAnalyse(){
   retenus().forEach(i => {
     const num = i.numero || i.folderId;
     const c = etat.controle[num];
-    const tr = document.createElement("tr");
+    const tr = document.createElement("tr"); tr.dataset.num = num;
     if(!c){
       tr.innerHTML = `<td class="num">${i.numero || "—"}</td><td class="puces">${i.pieces.filter(p => CODES_LUS.includes(p.type)).map(p => p.nom).join("<br>") || "aucune pièce OP/OPA/EHF"}</td>
         <td></td><td class="puces">non lu</td><td></td>
@@ -2502,6 +2503,30 @@ function dessinerAnalyse(){
     etat.controle[num] = { cle: "", proposition: analyserImmeuble(num, [], [], new Date()), lectures: [], mode: "manuel", valide: false, analyse: null };
     ouvrirControle(num);
   });
+  reprendreAnalyse(tb);
+}
+/* REPRISE (18/10/2026) — « reprendre où j'en étais » (décidé le 13/10) : un portefeuille déjà commencé s'ouvre tout seul sur le premier immeuble
+   restant à contrôler APRÈS le dernier validé (à défaut, le premier restant), sans question. Une ligne d'état dit où l'on en est, à chaque affichage ;
+   le défilement et le repère ne se font qu'une fois, à l'ouverture. */
+function ligneDeReprise(lignes, controle){
+  const valides = lignes.filter(num => controle[num] && controle[num].valide);
+  if(!valides.length) return null;
+  const quand = num => Date.parse(controle[num].valideLe || "") || 0;
+  const dernier = valides.reduce((a, num) => quand(num) >= quand(a) ? num : a);
+  const restant = num => !(controle[num] && controle[num].valide);
+  return lignes.slice(lignes.indexOf(dernier) + 1).find(restant) || lignes.find(restant) || null;
+}
+function reprendreAnalyse(tb){
+  const lignes = retenus().map(i => i.numero || i.folderId), valides = lignes.filter(num => etat.controle[num] && etat.controle[num].valide).length;
+  const cible = ligneDeReprise(lignes, etat.controle), table = tb.closest("table");
+  let zone = E("repriseAnalyse");
+  if(!zone && table){ zone = document.createElement("div"); zone.id = "repriseAnalyse"; zone.style.cssText = "font-size:13px;color:var(--grisbleu);margin:6px 0"; table.parentNode.insertBefore(zone, table); }
+  if(zone) zone.textContent = !valides ? "" : cible ? `Reprise : ${valides} immeuble(s) validé(s) sur ${lignes.length} — prochain à contrôler : ${cible}.` : `Tous les immeubles retenus sont validés (${lignes.length}).`;
+  if(etat.repriseAFaire){
+    etat.repriseAFaire = false;
+    const tr = cible ? [...tb.rows].find(r => r.dataset.num === cible) : null;
+    if(tr){ tr.style.outline = "2px solid #33838B"; if(tr.scrollIntoView) tr.scrollIntoView({block: "center"}); }
+  }
 }
 
 /* ---------- écran de contrôle ---------- */
