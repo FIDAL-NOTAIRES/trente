@@ -1439,7 +1439,7 @@ function sectionsFiches(D, liste){
           ShadingType, BorderStyle, AlignmentType, Header, Footer, PageNumber,
           UnderlineType, VerticalAlign, ExternalHyperlink } = D;
   const NUIT="0F2238", GRIS="657D96", CANARD="33838B", ORANGE="FF982D", CARMIN="A01040";
-  const SANS="Segoe UI", SERIF="Georgia", L=9072;
+  const SANS="Segoe UI", SERIF="Segoe UI", L=9072;   // 18/10/2026 : une seule police dans les documents Word (règle du 13/10), titres en gras
   const filet = { style: BorderStyle.SINGLE, size: 4, color: "E1E5EA" };
 
   const p = (txt, o={}) => new Paragraph({
@@ -1578,8 +1578,8 @@ function sectionsFiches(D, liste){
       : [attente(aTitre || aEtat)];
 
     const enfants = [
-      p("Analyse des documents mis à disposition", { font:SERIF, size:34, color:NUIT, al:AlignmentType.LEFT, after:40 }),
-      p(`Immeuble ${i.numero || "—"} — ${com}`, { font:SERIF, size:24, color:GRIS, al:AlignmentType.LEFT, after:240 }),
+      p("Analyse des documents mis à disposition", { font:SERIF, bold:true, size:34, color:NUIT, al:AlignmentType.LEFT, after:40 }),
+      p(`Immeuble ${i.numero || "—"} — ${com}`, { font:SERIF, bold:true, size:24, color:GRIS, al:AlignmentType.LEFT, after:240 }),
 
       t1("1. Désignation"),
       t2("1.1 Désignation actuelle"),
@@ -1697,9 +1697,9 @@ function pageDeGarde(D, liste){
   const nbValid = liste.filter(i => etat.analyses[i.numero]).length;
   return { properties:{ page:{ margin:{ top:2400, bottom:1417, left:1417, right:1417 } } }, children:[
     new Paragraph({ border:{ bottom:{ style:BorderStyle.SINGLE, size:12, color:"0F2238", space:8 } }, spacing:{ after:600 },
-      children:[new TextRun({ text:"FIDAL NOTAIRES", font:"Georgia", size:40, color:"0F2238", characterSpacing:60 })] }),
-    p("Analyse des documents mis à disposition", { font:"Georgia", size:44, color:"0F2238", after:120 }),
-    p("Origine de propriété — inventaire, contrôle cadastral et analyse des titres", { font:"Georgia", size:24, color:"657D96", after:600 }),
+      children:[new TextRun({ text:"FIDAL NOTAIRES", font:"Segoe UI", bold:true, size:40, color:"0F2238", characterSpacing:60 })] }),
+    p("Analyse des documents mis à disposition", { font:"Segoe UI", bold:true, size:44, color:"0F2238", after:120 }),
+    p("Origine de propriété — inventaire, contrôle cadastral et analyse des titres", { font:"Segoe UI", size:24, color:"657D96", after:600 }),
     p(dossierLib(), { size:24, bold:true, after:60 }),
     p(`${liste.length} immeuble(s) — ${nbValid} analyse(s) de titres — édité le ${new Date().toLocaleDateString("fr-FR", { day:"numeric", month:"long", year:"numeric" })}`, { color:"657D96", after:480 }),
     new Table({ columnWidths:w, width:{ size:9072, type:WidthType.DXA }, layout:TableLayoutType.FIXED,
@@ -2677,13 +2677,13 @@ E("btnNoteManquants").onclick = async () => {
   const cell = (t, w, b) => new TableCell({ width:{ size:w, type:WidthType.DXA }, margins:{ top:60,bottom:60,left:100,right:100 },
     children:[new Paragraph({ spacing:{ after:0 }, children:[new TextRun({ text:t, font:"Segoe UI", size:18, bold:b })] })] });
   const enfants = [
-    p("Actes à requérir en copie", { font:"Georgia", size:32, color:"0F2238", after:60 }),
+    p("Actes à requérir en copie", { font:"Segoe UI", bold:true, size:32, color:"0F2238", after:60 }),
     p(`${etat.racineNom || "Portefeuille"} — note établie le ${new Date().toLocaleDateString("fr-FR")}`, { color:"657D96", after:240 }),
     p("Pour chaque immeuble, les actes cités par les pièces lues mais non produits au dossier. La référence de publication permet la demande immédiate de copie au service de la publicité foncière ; la demande elle-même s'établit dans le logiciel métier, hors TRENTE.", { it:true, size:18, after:240 }),
   ];
   const w = [1500, 1900, 2600, 3072];
   items.forEach(({ i, num, m, alerte, valide }) => {
-    enfants.push(p(`Immeuble ${num}${i.libelle ? " — " + i.libelle : ""}${communeDe(i) ? " — " + communeDe(i) : ""}`, { font:"Georgia", size:24, color:"0F2238", before:200 }));
+    enfants.push(p(`Immeuble ${num}${i.libelle ? " — " + i.libelle : ""}${communeDe(i) ? " — " + communeDe(i) : ""}`, { font:"Segoe UI", bold:true, size:24, color:"0F2238", before:200 }));
     enfants.push(p(`Référence du dossier de dépôt : ${etat.racineNom || etat.racine || ""} / ${num}${valide ? "" : " — analyse NON VALIDÉE, à confirmer"}`, { size:18, color:"657D96" }));
     if(alerte) enfants.push(p(alerte, { color:"A01040", bold:true, size:19 }));
     if(m.length) enfants.push(new Table({ columnWidths:w, width:{ size:9072, type:WidthType.DXA }, layout:TableLayoutType.FIXED,
@@ -2727,17 +2727,17 @@ async function noteRisques(liste){
   const w = [900, 2300, 3900, 1972];
   const bloc = (etatV, titre) => {
     const l = lignes.filter(x => x.etat === etatV);
-    if(!l.length) return [p(titre, { font:"Georgia", size:24, color:"0F2238", before:240, al:AlignmentType.LEFT }), p("Aucun point relevé.", { it:true, color:"657D96" })];
-    return [p(`${titre} — ${l.length}`, { font:"Georgia", size:24, color: etatV === "carmin" ? "A01040" : "8A4A00", before:240, al:AlignmentType.LEFT }),
+    if(!l.length) return [p(titre, { font:"Segoe UI", bold:true, size:24, color:"0F2238", before:240, al:AlignmentType.LEFT }), p("Aucun point relevé.", { it:true, color:"657D96" })];
+    return [p(`${titre} — ${l.length}`, { font:"Segoe UI", bold:true, size:24, color: etatV === "carmin" ? "A01040" : "8A4A00", before:240, al:AlignmentType.LEFT }),
       table(w, ["N°", "Vérification", "Conclusion", "Sources"], l.map(x => new TableRow({ children:[
         cell(x.num || "—", w[0], { bold:true, color: etatV === "carmin" ? "A01040" : "1A1A1A" }), cell(x.verification, w[1], { bold:true }),
         cell(x.conclusion, w[2]), cell(x.sources || "", w[3], { color:"657D96", size:15 }) ] })))];
   };
   const enfants = [
-    p("Note de risques consolidée", { font:"Georgia", size:34, color:"0F2238", al:AlignmentType.LEFT, after:40 }),
+    p("Note de risques consolidée", { font:"Segoe UI", bold:true, size:34, color:"0F2238", al:AlignmentType.LEFT, after:40 }),
     p(`${dossierLib()} — ${liste.length} immeuble(s) analysé(s) — ${new Date().toLocaleDateString("fr-FR")}`, { color:"657D96", al:AlignmentType.LEFT, after:240 }),
     p("Seuls figurent ici les points de vigilance carmin (haut risque) puis orange (à vérifier) des analyses validées, triés par gravité puis par immeuble. Les points en canard et les fiches complètes sont dans le document des fiches.", { it:true, size:18 }),
-    ...(alertes.length ? [p(`Alertes trentenaires — ${alertes.length}`, { font:"Georgia", size:24, color:"A01040", before:240, al:AlignmentType.LEFT }),
+    ...(alertes.length ? [p(`Alertes trentenaires — ${alertes.length}`, { font:"Segoe UI", bold:true, size:24, color:"A01040", before:240, al:AlignmentType.LEFT }),
       ...alertes.map(a => p(`${a.num} (${a.com}) — ${a.txt}`, { color:"A01040", size:19 }))] : []),
     ...bloc("carmin", "Points à haut risque"),
     ...bloc("orange", "Points à vérifier"),
@@ -2751,14 +2751,14 @@ async function clausesOrigine(liste){
   const D = window.docx; if(!D) throw new Error("window.docx absent");
   const { p, section, doc, AlignmentType } = outilsWord(D);
   const enfants = [
-    p("Clauses d'origine de propriété — projets", { font:"Georgia", size:34, color:"0F2238", al:AlignmentType.LEFT, after:40 }),
+    p("Clauses d'origine de propriété — projets", { font:"Segoe UI", bold:true, size:34, color:"0F2238", al:AlignmentType.LEFT, after:40 }),
     p(`${dossierLib()} — ${new Date().toLocaleDateString("fr-FR")}`, { color:"657D96", al:AlignmentType.LEFT, after:240 }),
     p("Projets rédigés à partir des analyses validées, du propriétaire actuel vers l'amont. Les crochets signalent ce que le rédacteur doit compléter ou confirmer sur l'acte lui-même.", { it:true, size:18, after:240 }),
   ];
   liste.forEach(i => {
     const A = etat.analyses[i.numero];
     const ch = (A.chaine || []).filter(r => r.date || r.nature);
-    enfants.push(p(`Immeuble ${i.numero} — ${communeDe(i)}`, { font:"Georgia", size:24, color:"0F2238", before:280, al:AlignmentType.LEFT }));
+    enfants.push(p(`Immeuble ${i.numero} — ${communeDe(i)}`, { font:"Segoe UI", bold:true, size:24, color:"0F2238", before:280, al:AlignmentType.LEFT }));
     enfants.push(p("ORIGINE DE PROPRIÉTÉ", { bold:true, al:AlignmentType.LEFT, after:80 }));
     if(!ch.length){
       enfants.push(p(A.origine || "[Chaîne non établie : aucun acte relevé dans les pièces lues.]", { color: A.origine ? "1A1A1A" : "A01040" }));
