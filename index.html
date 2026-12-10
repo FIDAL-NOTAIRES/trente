@@ -6,148 +6,169 @@
 <title>TRENTE — Inventaire des titres de propriété</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230F2238'/><text x='16' y='23' font-family='Georgia' font-size='18' fill='%23FFC900' text-anchor='middle'>30</text></svg>">
 <style>
+/* 10/12/2026 (JFD : « relooke et redimensionne TRENTE comme VITIS ») : bandeau-carte FIDAL / NOTAIRES aligné sur VITIS et REDPAR,
+   fond gris clair, cartes et boutons arrondis, page élargie au-delà de 1 280 px. Teinte d'accent : bleu nuit (VITIS a le bordeaux).
+   Feuille de style seule : aucune fonction modifiée. */
 :root{
-  --nuit:#0F2238; --encre:#1A1A1A; --blanc:#FFFFFF;
-  --canard:#33838B; --orange:#FF982D; --cyan:#6DD5DC;
-  --grisbleu:#657D96; --jauneforme:#FFE764; --jaunetypo:#FFC900;
-  --carmin:#A01040;
-  --papier:#FBFBF9; --filet:#E1E5EA; --filet2:#F0F2F5;
+  --nuit:#0F2238; --encre:#1B1F24; --blanc:#FFFFFF;
+  --canard:#33838B; --orange:#B8650F; --cyan:#6DD5DC;
+  --grisbleu:#5C6670; --jauneforme:#FFE764; --jaunetypo:#FFC900;
+  --carmin:#A01040; --or:#D4AF6A;
+  --fond:#F4F5F7; --papier:#FBFBFA; --filet:#DADFE4; --filet2:#ECEFF2; --nuit-clair:#E8EDF3;
   --pas:8px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
-  background:var(--papier); color:var(--encre);
-  font-family:"Segoe UI",Frutiger,"Helvetica Neue",Arial,sans-serif;
-  font-size:15px; line-height:1.5;
+  background:var(--fond); color:var(--encre);
+  font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif; font-weight:normal; color:var(--nuit); margin:0}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif; font-weight:600; color:var(--nuit); margin:0}
 a{color:var(--canard)}
-:focus-visible{outline:2px solid var(--canard); outline-offset:2px}
+:focus-visible{outline:2px solid var(--nuit); outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* ---------- en-tête : blanc, filet bas bleu nuit (pas de bandeau plein) ---------- */
-.tete{background:var(--blanc); border-bottom:2px solid var(--nuit)}
-.tete .in{max-width:1180px; margin:0 auto; padding:20px 24px 16px; display:flex; align-items:baseline; gap:16px; flex-wrap:wrap}
-.marque{font-family:Georgia,serif; font-size:30px; letter-spacing:.14em; color:var(--nuit)}
-.marque em{font-style:normal; color:var(--jaunetypo)}
-.sstitre{font-size:13px; color:var(--grisbleu); letter-spacing:.02em}
-.tete .droite{margin-left:auto; font-size:12px; color:var(--grisbleu)}
+/* ---------- bandeau d'ouverture (modèle VITIS / REDPAR) ---------- */
+.tete{width:min(1068px,calc(100% - 32px)); margin:20px auto 18px; background:var(--blanc); color:var(--encre);
+  border:1px solid var(--filet); border-bottom:3px solid var(--nuit); border-radius:14px; padding:24px 34px;
+  display:flex; align-items:center; gap:28px}
+.tete .marque{display:flex; align-items:baseline; gap:8px; white-space:nowrap}
+.tete .marque .fidal{font:400 27px/1 Georgia,"Times New Roman",serif; letter-spacing:1px; color:var(--encre)}
+.tete .marque .oblique{font:300 34px/1 Georgia,serif; color:var(--or); transform:translateY(2px)}
+.tete .marque .notaires{font:500 11.5px/1 "Segoe UI",system-ui,sans-serif; letter-spacing:2.6px; color:var(--encre)}
+.tete .titre{flex:1; min-width:0; padding-left:28px; border-left:1px solid var(--filet)}
+.tete h1{margin:0; font:400 38px/1.05 Georgia,"Times New Roman",serif; letter-spacing:1px; color:var(--encre)}
+.tete .titre p{margin:8px 0 0; color:var(--grisbleu); font:500 12.5px/1.3 "Segoe UI",system-ui,sans-serif; letter-spacing:3.2px; text-transform:uppercase}
+.tete .picto{width:48px; height:56px; flex:none; color:var(--grisbleu)}
 
-.corps{max-width:1180px; margin:0 auto; padding:24px}
+.corps{max-width:1100px; margin:0 auto; padding:0 16px 40px}
 
-/* ---------- étapes ---------- */
-.etape{background:var(--blanc); border:1px solid var(--filet); margin-bottom:18px}
+/* ---------- étapes : cartes arrondies ---------- */
+.etape{background:var(--blanc); border:1px solid var(--filet); border-radius:12px; margin-bottom:16px; overflow:hidden}
 .etape>.enTete{display:flex; align-items:center; gap:12px; padding:14px 18px; border-bottom:1px solid var(--filet2)}
-.rang{font-family:Georgia,serif; font-size:13px; color:var(--blanc); background:var(--nuit);
-  width:24px; height:24px; display:grid; place-items:center; flex:0 0 auto}
-.etape h2{font-size:17px}
-.etape .aide{font-size:12.5px; color:var(--grisbleu); margin-left:auto; text-align:right}
-.etape>.contenu{padding:18px}
+.rang{font:600 13px/1 "Segoe UI",system-ui,sans-serif; color:var(--blanc); background:var(--nuit); border-radius:50%;
+  width:26px; height:26px; display:grid; place-items:center; flex:0 0 auto}
+.etape h2{font:600 18px Georgia,serif; color:var(--nuit)}
+.etape .aide{font-size:12.5px; color:var(--grisbleu); margin-left:auto; text-align:right; max-width:52ch}
+.etape>.contenu{padding:16px 18px}
 .etape[data-inactif="1"]{opacity:.5; pointer-events:none}
 
 /* ---------- contrôles ---------- */
-button{font-family:inherit; font-size:14px; cursor:pointer; border:1px solid var(--nuit);
-  background:var(--nuit); color:var(--blanc); padding:9px 16px; letter-spacing:.02em}
+button{font:inherit; font-size:14px; font-weight:600; cursor:pointer; border:1px solid var(--nuit); border-radius:10px;
+  background:var(--nuit); color:var(--blanc); padding:10px 15px; min-height:40px}
 button:hover:not(:disabled){background:#1B3651}
-button.sec{background:var(--blanc); color:var(--nuit)}
-button.sec:hover:not(:disabled){background:var(--filet2)}
-button:disabled{cursor:not-allowed; opacity:.45}
-input[type=text]{font-family:inherit; font-size:14px; padding:9px 11px; border:1px solid var(--filet);
-  background:var(--blanc); color:var(--encre); width:100%; max-width:520px}
-input[type=text]:focus{border-color:var(--canard)}
-select{font-family:inherit; font-size:14px; padding:8px 10px; border:1px solid var(--filet);
-  background:var(--blanc); color:var(--encre); width:100%; max-width:520px}
-select:focus{border-color:var(--canard)}
+button.sec{background:transparent; color:var(--nuit)}
+button.sec:hover:not(:disabled){background:var(--nuit-clair)}
+button:disabled{cursor:default; opacity:.5}
+input[type=text]{font:inherit; font-size:15px; padding:10px 12px; border:1px solid var(--filet); border-radius:10px;
+  background:var(--blanc); color:var(--encre); width:100%; max-width:560px}
+input[type=text]:focus{border-color:var(--nuit); outline:2px solid var(--nuit); outline-offset:1px}
+select{font:inherit; font-size:14px; padding:9px 10px; border:1px solid var(--filet); border-radius:10px;
+  background:var(--blanc); color:var(--encre); width:100%; max-width:560px}
+select:focus{border-color:var(--nuit)}
 label.champ{display:block; font-size:12px; text-transform:uppercase; letter-spacing:.08em;
   color:var(--grisbleu); margin-bottom:5px}
-.ligneControles{display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap}
+.ligneControles{display:flex; gap:8px 10px; align-items:flex-end; flex-wrap:wrap}
+.ligneControles>span{align-self:center}
+/* les champs de l'étape 2 gardent leur bouton à côté d'eux, même en grand écran */
+.ligneControles>div[style*="flex:1"]{flex:0 1 760px!important}
+.ligneControles>div[style*="flex:1"] input[type=text],.ligneControles>div[style*="flex:1"] select{max-width:none}
 
 /* ---------- alertes ---------- */
-.avis{border-left:3px solid var(--orange); background:#FFF9F0; padding:12px 14px; font-size:13.5px; margin-bottom:16px}
-.avis.dur{border-left-color:var(--carmin); background:#FDF2F5}
+.avis{border:1px solid #EBC99A; border-left:4px solid var(--orange); border-radius:10px; background:#FFF8EE; padding:12px 14px; font-size:13.5px; margin-bottom:16px}
+.avis.dur{border-color:#E3A8B8; border-left-color:var(--carmin); background:#FDF2F5}
 .avis strong{color:var(--nuit)}
-.avis code{background:var(--blanc); border:1px solid var(--filet); padding:1px 5px; font-size:12.5px}
+.avis code{background:var(--blanc); border:1px solid var(--filet); border-radius:5px; padding:1px 5px; font-size:12.5px}
 
 /* ---------- synthèse ---------- */
-.synthese{display:flex; gap:0; flex-wrap:wrap; border:1px solid var(--filet); margin-bottom:16px}
-.synthese .case{flex:1 1 120px; padding:12px 16px; border-right:1px solid var(--filet2)}
-.synthese .case:last-child{border-right:0}
-.synthese .n{font-family:Georgia,serif; font-size:26px; color:var(--nuit); font-variant-numeric:tabular-nums}
+.synthese{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-bottom:16px}
+.synthese .case{padding:12px 14px; border:1px solid var(--filet); border-radius:10px; background:var(--papier)}
+.synthese .n{font:600 26px/1.2 Georgia,serif; color:var(--nuit); font-variant-numeric:tabular-nums}
 .synthese .l{font-size:11.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--grisbleu)}
-.synthese .case.rge .n{color:var(--carmin)}
-.synthese .case.amb .n{color:var(--orange)}
-.synthese .case.cnd .n{color:var(--canard)}
+.synthese .case.rge{border-left:4px solid var(--carmin)} .synthese .case.rge .n{color:var(--carmin)}
+.synthese .case.amb{border-left:4px solid var(--orange)} .synthese .case.amb .n{color:var(--orange)}
+.synthese .case.cnd{border-left:4px solid var(--canard)} .synthese .case.cnd .n{color:var(--canard)}
 
 /* ---------- tableau ---------- */
-.cadreTable{border:1px solid var(--filet); max-height:62vh; overflow:auto; background:var(--blanc)}
+.cadreTable{border:1px solid var(--filet); border-radius:10px; max-height:62vh; overflow:auto; background:var(--blanc)}
 table{border-collapse:collapse; width:100%; font-size:13.5px}
 thead th{position:sticky; top:0; background:var(--nuit); color:var(--blanc); font-weight:600;
-  text-align:left; padding:9px 10px; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; z-index:2}
+  text-align:left; padding:10px; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; z-index:2}
 tbody td{padding:8px 10px; border-bottom:1px solid var(--filet2); vertical-align:top}
-tbody tr:hover{background:#F7F9FA}
-tbody tr[data-sel="0"]{background:#FCFCFC; color:var(--grisbleu)}
-td.num{font-family:Georgia,serif; font-variant-numeric:tabular-nums; color:var(--nuit); white-space:nowrap}
+tbody tr:hover{background:#F5F7F9}
+tbody tr[data-sel="0"]{background:#FAFAFA; color:var(--grisbleu)}
+td.num{font-family:Georgia,serif; font-weight:600; font-variant-numeric:tabular-nums; color:var(--nuit); white-space:nowrap}
 td.ctr{text-align:center}
-.past{display:inline-block; width:9px; height:9px; vertical-align:middle}
+td button{padding:6px 11px; min-height:32px; font-size:13px; border-radius:8px}
+.past{display:inline-block; width:10px; height:10px; border-radius:50%; vertical-align:middle}
 .past.ok{background:var(--canard)}
 .past.dev{background:var(--orange)}
 .past.non{background:var(--carmin)}
 .puces{font-size:12px; color:var(--grisbleu)}
-.puce{display:inline-block; border:1px solid var(--filet); padding:1px 6px; margin:1px 3px 1px 0; white-space:nowrap}
-.puce.dev{border-color:var(--orange); color:#8A4A00; background:#FFF9F0}
+.puce{display:inline-block; border:1px solid var(--filet); border-radius:999px; padding:1px 8px; margin:1px 3px 1px 0; white-space:nowrap}
+.puce.dev{border-color:var(--orange); color:#8A4A00; background:#FFF8EE}
 .anom{font-size:12px; color:var(--carmin)}
-.filtres{display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:12px; font-size:13px}
-.filtres label{display:flex; gap:5px; align-items:center; cursor:pointer}
+.filtres{display:flex; gap:8px 14px; align-items:center; flex-wrap:wrap; margin-bottom:12px; font-size:13.5px}
+.filtres label{display:flex; gap:6px; align-items:center; cursor:pointer}
 
 /* ---------- modèles ---------- */
-.modeles{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-bottom:16px}
-.modele{border:1px solid var(--filet); padding:14px; cursor:pointer; background:var(--blanc); display:block}
-.modele:hover{border-color:var(--canard)}
-.modele[aria-disabled="true"]{cursor:not-allowed; background:#FCFCFC}
+.modeles{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin-bottom:16px}
+.modele{border:1px solid var(--filet); border-radius:10px; padding:14px; cursor:pointer; background:var(--blanc); display:block}
+.modele:hover{border-color:var(--nuit); background:var(--nuit-clair)}
+.modele:has(input:checked){border-color:var(--nuit); box-shadow:inset 0 0 0 1px var(--nuit)}
+.modele[aria-disabled="true"]{cursor:not-allowed; background:#FAFAFA}
 .modele input{margin-right:8px}
-.modele .t{font-family:Georgia,serif; font-size:15px; color:var(--nuit)}
+.modele .t{font:600 15px Georgia,serif; color:var(--nuit)}
 .modele .d{font-size:12.5px; color:var(--grisbleu); margin-top:5px; padding-left:22px}
-.modele .etat{display:inline-block; font-size:10.5px; text-transform:uppercase; letter-spacing:.07em;
-  padding:1px 6px; margin-left:6px; background:var(--jauneforme); color:var(--nuit)}
+.modele .etat{display:inline-block; font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; border-radius:999px;
+  padding:1px 8px; margin-left:6px; background:var(--jauneforme); color:var(--nuit)}
 .modele .etat.futur{background:var(--filet2); color:var(--grisbleu)}
 
 /* ---------- journal ---------- */
-details.journal{border:1px solid var(--filet); background:var(--blanc)}
-details.journal summary{padding:11px 18px; cursor:pointer; font-size:13px; color:var(--nuit)}
+details.journal{border:1px solid var(--filet); border-radius:12px; background:var(--blanc); overflow:hidden}
+details.journal summary{padding:12px 18px; cursor:pointer; font-size:13.5px; font-weight:600; color:var(--nuit)}
 .journal pre{margin:0; padding:0 18px 16px; font-family:Consolas,Menlo,monospace; font-size:11.5px;
   line-height:1.65; color:var(--encre); white-space:pre-wrap; max-height:300px; overflow:auto}
 .journal .vide{color:var(--grisbleu)}
 
-/* ---------- étape 6 : analyse et contrôle ---------- */
+/* ---------- étape 5 : analyse et contrôle ---------- */
 .puce.auto{border-color:var(--jaunetypo); background:var(--jauneforme); color:var(--nuit)}
-.mode{display:inline-block; font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; padding:1px 6px}
+.mode{display:inline-block; font-size:10.5px; text-transform:uppercase; letter-spacing:.07em; padding:2px 8px; border-radius:999px}
 .mode.auto{background:#E6F2F3; color:var(--canard)}
 .mode.mixte{background:#FFF3E0; color:#8A4A00}
 .mode.manuel{background:#FDF2F5; color:var(--carmin)}
 .mode.valide{background:var(--nuit); color:var(--blanc)}
 .controle{display:grid; grid-template-columns:minmax(280px,2fr) minmax(320px,3fr); gap:16px; margin-top:16px}
 @media(max-width:900px){.controle{grid-template-columns:1fr}}
-.colonne{border:1px solid var(--filet); background:var(--blanc); padding:14px; max-height:70vh; overflow:auto}
+.colonne{border:1px solid var(--filet); border-radius:10px; background:var(--blanc); padding:14px; max-height:70vh; overflow:auto}
 .colonne h3{font-size:15px; margin-bottom:10px}
 .colonne h4{font-family:"Segoe UI",sans-serif; font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--grisbleu); margin:14px 0 6px; font-weight:600}
-.src{border-left:3px solid var(--filet); padding:6px 10px; margin-bottom:8px; font-size:12.5px; background:var(--papier)}
+.src{border-left:3px solid var(--filet); border-radius:0 8px 8px 0; padding:6px 10px; margin-bottom:8px; font-size:12.5px; background:var(--fond)}
 .src .ou{font-size:11px; color:var(--canard); font-weight:600}
 .src.carmin{border-left-color:var(--carmin)}
 .src.orange{border-left-color:var(--orange)}
-textarea{font-family:inherit; font-size:13px; padding:8px 10px; border:1px solid var(--filet); background:var(--blanc); color:var(--encre); width:100%; line-height:1.45; resize:vertical}
-textarea:focus{border-color:var(--canard)}
+textarea{font:inherit; font-size:13px; padding:8px 10px; border:1px solid var(--filet); border-radius:8px; background:var(--blanc); color:var(--encre); width:100%; line-height:1.45; resize:vertical}
+textarea:focus{border-color:var(--nuit)}
 .vigLigne{display:grid; grid-template-columns:96px 1fr; gap:6px 10px; padding:8px 0; border-bottom:1px solid var(--filet2); font-size:13px}
-.vigLigne select{max-width:96px; padding:4px 6px; font-size:12px}
+.vigLigne select{max-width:96px; padding:4px 6px; font-size:12px; border-radius:7px}
 .vigLigne .v{font-weight:600; color:var(--nuit)}
 .vigLigne textarea{min-height:44px; font-size:12.5px}
 .ok{color:var(--canard)}
-footer{max-width:1180px; margin:0 auto; padding:8px 24px 40px; font-size:11.5px; color:var(--grisbleu)}
+footer{max-width:1100px; margin:0 auto; padding:4px 16px 40px; font-size:11.5px; color:var(--grisbleu); text-align:center}
 .progression{font-size:13px; color:var(--canard); margin-top:10px; font-variant-numeric:tabular-nums}
+
+/* ---------- grand écran (comme VITIS) : au-delà de 1 280 px, la page prend presque toute la largeur ---------- */
+@media (min-width:1280px){
+  .corps{max-width:min(1600px,94vw)} footer{max-width:min(1600px,94vw)}
+  .tete{width:calc(min(1600px,94vw) - 32px)}
+  .cadreTable{max-height:68vh}
+}
+/* ---------- téléphone ---------- */
 @media(max-width:640px){
-  .corps{padding:14px} .tete .in{padding:16px 14px 12px} .marque{font-size:24px}
-  .etape>.contenu{padding:14px} .etape .aide{display:none}
+  .tete{padding:20px; gap:14px; flex-wrap:wrap} .tete .marque{width:100%} .tete .titre{border-left:0; padding-left:0}
+  .tete h1{font-size:30px} .tete .titre p{letter-spacing:2px; font-size:11.5px} .tete .picto{display:none}
+  .corps{padding:0 10px 30px} .etape>.contenu{padding:14px} .etape .aide{display:none}
 }
 </style>
   <script src="https://connexion-omega.vercel.app/bandeau.js" defer></script>
@@ -155,11 +176,13 @@ footer{max-width:1180px; margin:0 auto; padding:8px 24px 40px; font-size:11.5px;
 <body>
 
 <header class="tete">
-  <div class="in">
-    <div class="marque">TRE<em>N</em>TE</div>
-    <div class="sstitre">Inventaire des titres de propriété — origine trentenaire</div>
-    <div class="droite">FIDAL Notaires Paris</div>
-  </div>
+  <div class="marque" aria-label="FIDAL Notaires"><span class="fidal">FIDAL</span><span class="oblique">/</span><span class="notaires">NOTAIRES</span></div>
+  <div class="titre"><h1>TRENTE</h1><p>Inventaire des titres — origine trentenaire</p></div>
+  <svg class="picto" viewBox="0 0 44 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <path d="M9 9h20l7 7v30H9z"/><path d="M29 9v7h7"/><path d="M5 5h20" opacity=".55"/><path d="M5 5v37" opacity=".55"/>
+    <text x="22.5" y="37" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="currentColor" stroke="none">30</text>
+    <path d="M15 22h14" opacity=".7"/>
+  </svg>
 </header>
 
 <main class="corps">
