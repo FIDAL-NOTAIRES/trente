@@ -1,3 +1,4 @@
+const { garder } = require("./_acces.js");   // 11/12/2026 : vérification de la personne par CARNET
 /* =====================================================================
    TRENTE — /api/lire : lecture d'un immeuble par Claude (passe API)
    Décision : reconnaissance gratuite d'abord (dans le navigateur), puis
@@ -39,6 +40,9 @@ Les dates au format JJ/MM/AAAA. Les contenances en « 00 ha 00 a 00 ca ». Le ch
 module.exports = async (req, res) => {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   if(req.method !== "POST"){ res.status(405).end(JSON.stringify({ erreur: "POST attendu" })); return; }
+  /* 11/12/2026 : la passe facturée est réservée aux personnes connectées par CARNET qui ont TRENTE ET la version payante
+     (même règle que la lecture payante des scans dans MONETA ; l'administrateur général l'a d'office). */
+  if(!(await garder(req, res, 2))) return;
   const cle = process.env.ANTHROPIC_API_KEY;
   if(!cle){ res.status(500).end(JSON.stringify({ erreur: "ANTHROPIC_API_KEY absente des variables d'environnement Vercel" })); return; }
 
