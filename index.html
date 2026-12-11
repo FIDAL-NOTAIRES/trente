@@ -158,6 +158,31 @@ textarea:focus{border-color:var(--nuit)}
 footer{max-width:1100px; margin:0 auto; padding:4px 16px 40px; font-size:11.5px; color:var(--grisbleu); text-align:center}
 .progression{font-size:13px; color:var(--canard); margin-top:10px; font-variant-numeric:tabular-nums}
 
+
+/* ---------- rangement du Drive depuis TRENTE (10/12/2026) ---------- */
+button.lien{all:unset; cursor:pointer; color:var(--canard); font-size:12px; text-decoration:underline; text-underline-offset:3px}
+button.lien:hover{color:var(--nuit)} button.lien:focus-visible{outline:2px solid var(--nuit); outline-offset:2px}
+.actImm{margin-left:8px; white-space:nowrap}
+tr.depot-survol td{background:#E6F2F3!important; box-shadow:inset 0 2px 0 var(--canard), inset 0 -2px 0 var(--canard)}
+tr.ligne-pieces td{background:var(--fond); padding:10px 14px 14px 52px}
+.lp-liste{display:grid; gap:4px}
+.lp{display:grid; grid-template-columns:70px minmax(0,1fr) auto; gap:4px 10px; align-items:center; font-size:12.5px; padding:6px 10px; background:var(--blanc); border:1px solid var(--filet); border-radius:8px}
+.lp .code{font-weight:600; color:var(--nuit)} .lp .code.dev{color:#8A4A00}
+.lp .nom{overflow-wrap:anywhere} .lp .prop{grid-column:2; font-size:11.5px; color:var(--grisbleu)}
+.lp .act{grid-row:1 / span 2; grid-column:3; display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
+.lp .act button{padding:4px 10px; min-height:30px; font-size:12px; border-radius:7px}
+.lp-pied{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+.lp-pied button{padding:6px 12px; min-height:34px; font-size:12.5px; border-radius:8px}
+.boite-fond{position:fixed; inset:0; z-index:60; background:rgba(15,34,56,.45); display:grid; place-items:center; padding:16px}
+.boite{background:var(--blanc); border-radius:14px; border-bottom:3px solid var(--nuit); width:min(640px,100%); max-height:90vh; overflow:auto; padding:20px 22px; box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.boite h3{font-size:19px; margin:0 0 6px} .boite .expl{font-size:13px; color:var(--grisbleu); margin:0 0 14px}
+.boite .champ-b{margin-bottom:12px} .boite input[type=text]{max-width:none}
+.boite .pied{display:flex; gap:8px; justify-content:flex-end; margin-top:16px; flex-wrap:wrap}
+.boite .msg{font-size:13px; margin-top:10px; color:var(--carmin)} .boite .msg.ok{color:var(--canard)}
+.depot-l{display:grid; gap:6px} .depot-f{display:grid; grid-template-columns:minmax(0,1fr) 150px; gap:4px 10px; align-items:center; padding:8px 10px; border:1px solid var(--filet); border-radius:8px; font-size:12.5px}
+.depot-f .orig{overflow-wrap:anywhere; color:var(--grisbleu)} .depot-f .final{grid-column:1 / -1; font-weight:600; color:var(--nuit)}
+.depot-f select{padding:5px 6px; font-size:12.5px; border-radius:7px}
+
 /* ---------- grand écran (comme VITIS) : au-delà de 1 280 px, la page prend presque toute la largeur ---------- */
 @media (min-width:1280px){
   .corps{max-width:min(1600px,94vw)} footer{max-width:min(1600px,94vw)}
@@ -170,10 +195,211 @@ footer{max-width:1100px; margin:0 auto; padding:4px 16px 40px; font-size:11.5px;
   .tete h1{font-size:30px} .tete .titre p{letter-spacing:2px; font-size:11.5px} .tete .picto{display:none}
   .corps{padding:0 10px 30px} .etape>.contenu{padding:14px} .etape .aide{display:none}
 }
+  /* 11/12/2026 : voile d'accès CARNET, repris de MARTEAU (couleurs écrites en dur : indépendant de la feuille de l'outil) */
+  #acces-voile{position:fixed;inset:0;z-index:100000;background:#F4F5F7;display:flex;align-items:center;justify-content:center;padding:20px;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+  #acces-voile[hidden]{display:none}
+  .acces-carte{width:100%;max-width:400px;background:#fff;border:1px solid #DADFE4;border-top:4px solid #0F2238;border-radius:12px;padding:22px 24px;color:#0F2238;box-shadow:0 12px 32px rgba(15,34,56,.12)}
+  .acces-carte h2{margin:0 0 4px;font-family:Georgia,serif;font-size:22px;font-weight:600;letter-spacing:.5px;color:#0F2238}
+  .acces-carte .acces-msg{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:#1B1F24}
+  .acces-carte .acces-err{margin:0 0 10px;font-size:13px;color:#A01040;font-weight:600}
+  .acces-carte label{display:block;margin:10px 0 3px;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#5C6670}
+  .acces-carte input{width:100%;max-width:none;box-sizing:border-box;padding:8px 10px;border:1px solid #DADFE4;border-radius:8px;font:inherit;font-size:14px;background:#fff;color:#0F2238}
+  .acces-carte .acces-actions{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .acces-carte button{padding:8px 16px;min-height:0;border:0;border-radius:8px;background:#0F2238;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  .acces-carte button[disabled]{opacity:.5;cursor:wait}
+  .acces-carte a{color:#0F2238;font-size:13px}
+  #acces-bandeau{position:fixed;left:12px;bottom:12px;z-index:9000;padding:6px 10px;border-left:4px solid #B8650F;background:#FFF4E8;font-size:12.5px;color:#0F2238;border-radius:3px}
 </style>
   <script src="https://connexion-omega.vercel.app/bandeau.js" defer></script>
 </head>
 <body>
+<div id="acces-voile"><div class="acces-carte" id="acces-carte"><h2>TRENTE</h2><p class="acces-msg">Vérification de votre accès…</p></div></div>
+<script>
+/* 11/12/2026 (arbitrage de JFD du 10/12, train) : connexion CARNET COMPLÈTE, comme TRENTE : initiales et mot de passe de PLATEFORME,
+   code du téléphone, connexion unique par PLATEFORME (?retour=), plage d'accès 8 h - 19 h, écran de fermeture et accès d'urgence.
+   Voile repris tel quel de TRENTE (lui-même repris de VITIS). */
+const ACCES = { CARNET: "https://carnet-ivory.vercel.app/api/carnet", OUTIL: "trente", PLATEFORME: "https://phare-ashy.vercel.app/", CLE: "trente.acces", POSTE: "trente.poste", REPLI_MS: 7 * 864e5 };
+window.ACCES_TRENTE = { verifie: false, niveau: 0, personne: null };
+function accesEchap(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function accesLire(){ try{ return JSON.parse(localStorage.getItem(ACCES.CLE) || "null"); }catch(e){ return null; } }
+function accesGarder(o){ try{ if(o) localStorage.setItem(ACCES.CLE, JSON.stringify(o)); else localStorage.removeItem(ACCES.CLE); }catch(e){} }
+function accesPoste(v){ try{ if(v === undefined) return localStorage.getItem(ACCES.POSTE) || ""; if(v) localStorage.setItem(ACCES.POSTE, v); }catch(e){} return ""; }
+async function accesCarnet(action, corps){
+  let r;
+  try{ r = await fetch(ACCES.CARNET, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(Object.assign({action}, corps || {}))}); }
+  catch(e){ const x = new Error("Le service de connexion ne répond pas."); x.muet = true; throw x; }
+  const d = await r.json().catch(() => ({}));
+  if(!r.ok){ const x = new Error(d.erreur || ("Erreur " + r.status)); x.code = r.status; x.donnees = d; if(r.status >= 500) x.muet = true; throw x; }
+  return d;
+}
+/* envoi 87 (07/12/2026) : appels au serveur sous la garde de CARNET (repris de FUSION). /api/entreprises (dossiers, versions,
+   notes, listes, annuaire) vérifie désormais la personne : chaque appel porte sa connexion (en-tête X-Carnet-Jeton) et attend
+   que le voile soit levé ; connexion expirée en cours de travail : l'écran de connexion revient par-dessus la page, rien n'est
+   perdu, et l'appel repart seul une fois la personne reconnectée. */
+function accesAttendre(){
+  if(window.ACCES_OUVERT) return Promise.resolve();
+  if(!window.ACCES_PRET) window.ACCES_PRET = new Promise((r) => { window.ACCES_PRET_OK = r; });
+  return window.ACCES_PRET;
+}
+function accesMarquerOuvert(){
+  window.ACCES_OUVERT = true;
+  const ok = window.ACCES_PRET_OK; window.ACCES_PRET = null; window.ACCES_PRET_OK = null;
+  if(ok) ok();
+}
+function accesJeton(){ const g = accesLire(); return g && g.jeton ? g.jeton : ""; }
+async function accesAppel(url, options){
+  let jeton = "";
+  const envoi = async () => {
+    await accesAttendre();
+    const o = Object.assign({}, options || {}); o.headers = Object.assign({}, o.headers || {});
+    jeton = accesJeton(); if(jeton) o.headers["X-Carnet-Jeton"] = jeton;
+    return fetch(url, o);
+  };
+  let r = await envoi();
+  if(r.status === 401 && r.headers.get("X-Acces") === "carnet"){
+    /* la connexion refusée est encore celle du poste : on redemande les initiales ; sinon un autre appel l'a déjà fait */
+    if(window.ACCES_OUVERT && accesJeton() === jeton){
+      window.ACCES_OUVERT = false; window.ACCES_PRET = null; window.ACCES_PRET_OK = null;
+      accesGarder(null); accesEcranConnexion("Connexion expirée, reconnectez-vous.");
+    }
+    r = await envoi();
+  }
+  // lot 10 : refus pour fermeture de l'étude (19 h, fin d'un accès d'urgence) : l'écran de fermeture, tout de suite
+  if(!window.VUE_RELAIS && r.status === 423 && typeof accesVerifier === "function"){ window.ACCES_OUVERT = false; accesVerifier(); }
+  return r;
+}
+function accesCarte(html){ const v = document.getElementById("acces-voile"); v.hidden = false; document.getElementById("acces-carte").innerHTML = "<h2>TRENTE</h2>" + html; }
+function accesOuvrir(niveau, personne, repli){
+  window.ACCES_TRENTE = { verifie: true, niveau, personne: personne || null };
+  accesMarquerOuvert();   /* les appels au serveur en attente partent */
+  document.getElementById("acces-voile").hidden = true;
+  const b = document.getElementById("acces-bandeau"); if(b) b.remove();
+  if(repli){ const z = document.createElement("div"); z.id = "acces-bandeau"; z.textContent = "Le service de connexion ne répond pas : accès ouvert sur vos derniers droits connus (valables sept jours)."; document.body.appendChild(z); }
+}
+/* 08/12/2026 (arbitrages de JFD du 08/12/2026) — trois ajouts au voile commun des outils :
+   1) DOUBLE AUTHENTIFICATION comme dans PLATEFORME et VITIS : après le mot de passe, le code à six chiffres du téléphone
+      (ou un code de secours), sauf sur un poste déjà reconnu (trente jours) ;
+   2) CONNEXION UNIQUE : sans connexion valable, l'outil passe une fois par PLATEFORME, qui le renvoie ici déjà connecté
+      (adresse « ?retour= ») ; si l'on revient sans connexion, l'écran de connexion de l'outil prend le relais ;
+   3) PLAGE D'ACCÈS 8 h - 19 h, jours ouvrés : hors plage, l'écran de fermeture ; l'accès d'urgence se demande dans PLATEFORME. */
+/* LOT 10 de CARNET (08/12/2026 soir ; arbitrages vocaux de JFD du 08/12) — commun aux outils :
+   1) AVANT LA FERMETURE, une fenêtre prévient 15, 10 puis 5 minutes avant la fin de l'accès (19 h, ou la fin d'un accès
+      d'urgence) ; à l'heure dite, l'outil montre de lui-même l'écran de fermeture (et non plus « Connexion expirée ») ;
+      rien pour qui n'a pas de fin (administrateur général, notaires associés et salariés) ;
+   2) L'ÉCRAN DE FERMETURE porte le bouton « Demander un accès d'urgence », qui ouvre directement la demande dans PLATEFORME ;
+   3) un appel au serveur de l'outil refusé pour cause de fermeture (423) fait aussitôt afficher cet écran. */
+var accesPlageFin = 0, accesPlageUrgence = false, accesPlageVus = new Set(), accesPlageMin = null;
+function accesPlage(p){
+  const fin = p && p.fin ? Number(p.fin) : 0;
+  if(fin !== accesPlageFin) accesPlageVus = new Set();
+  accesPlageFin = fin; accesPlageUrgence = !!(p && p.urgence);
+  if(accesPlageMin){ clearInterval(accesPlageMin); accesPlageMin = null; }
+  if(!fin) return;
+  const tour = () => {
+    const reste = accesPlageFin - Date.now();
+    if(reste <= 0){ clearInterval(accesPlageMin); accesPlageMin = null; accesPlageFin = 0; accesAvisCacher(); accesVerifier(); return; }
+    const mn = Math.ceil(reste / 60000), seuil = [15, 10, 5].filter((x) => mn <= x).pop();
+    if(seuil && !accesPlageVus.has(seuil)){ [15, 10, 5].forEach((x) => { if(x >= seuil) accesPlageVus.add(x); }); accesAvis(mn); }
+  };
+  accesPlageMin = setInterval(tour, 20000); tour();
+}
+function accesAvisCacher(){ const z = document.getElementById("acces-avis"); if(z) z.hidden = true; }
+function accesAvis(mn){
+  let z = document.getElementById("acces-avis");
+  if(!z){
+    z = document.createElement("div"); z.id = "acces-avis"; z.setAttribute("role", "alertdialog"); z.setAttribute("aria-live", "assertive");
+    z.style.cssText = "position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:2147483000;width:min(440px,calc(100% - 32px));background:#16283A;color:#E8EFF5;border:2px solid #FFC900;border-radius:10px;padding:14px 18px;box-shadow:0 18px 40px rgba(0,0,0,.45);font:15px/1.45 system-ui,'Segoe UI',sans-serif";
+    document.body.appendChild(z);
+  }
+  z.innerHTML = '<b style="color:#FFC900;font-size:16px">' + (accesPlageUrgence ? "Votre accès d'urgence se termine dans " : "L'étude ferme dans ") + mn + " minute" + (mn > 1 ? "s" : "") + ".</b>"
+    + '<p style="margin:6px 0 10px;color:#B8C7D4">Enregistrez votre travail : à l\'heure dite, l\'outil se fermera de lui-même.</p>'
+    + '<button type="button" style="font:inherit;font-weight:600;padding:6px 14px;border:0;border-radius:5px;background:#FFC900;color:#1B2A3A;cursor:pointer">J\'ai compris</button>';
+  z.hidden = false; z.querySelector("button").onclick = () => { z.hidden = true; };
+}
+function accesFerme(e){
+  const f = (e && e.donnees && e.donnees.ferme) || {};
+  accesCarte('<p class="acces-msg" style="font-size:18px;margin-bottom:6px"><b>' + accesEchap(f.titre || "L'étude est fermée.") + "</b></p>"
+    + '<p class="acces-msg">' + accesEchap(f.texte || "") + "</p>"
+    + '<p class="acces-msg">En cas d\'urgence, demandez l\'accès : la première demande de la semaine, un jour ouvré, ouvre une heure tout de suite ; les autres partent à Jean-François Dumetz, avec un courriel préparé.</p>'
+    + '<div class="acces-actions"><a href="' + ACCES.PLATEFORME + '?urgence=1&retour=' + encodeURIComponent(location.origin + location.pathname + location.search) + '">Demander un accès d\'urgence</a><a href="' + ACCES.PLATEFORME + '">Ouvrir PLATEFORME</a></div>');
+  accesPlage(null); accesAvisCacher();   // lot 10
+}
+function accesAdresseRetour(){ return ACCES.PLATEFORME + "?retour=" + encodeURIComponent(location.origin + location.pathname + location.search); }
+function accesParPlateforme(){
+  /* une seule tentative par onglet, pour ne jamais tourner en rond */
+  try{ if(sessionStorage.getItem(ACCES.CLE + ".sso")) return false; sessionStorage.setItem(ACCES.CLE + ".sso", "1"); }catch(e){ return false; }
+  location.replace(accesAdresseRetour());
+  return true;
+}
+function accesEcranConnexion(message, garde){
+  const code = !!(garde && garde.code);
+  accesCarte('<p class="acces-msg">' + (code ? "Saisissez le code à six chiffres affiché par votre téléphone (ou un code de secours)." : "Connectez-vous avec vos initiales et votre mot de passe, les mêmes que sur PLATEFORME.") + "</p>"
+    + (message ? '<p class="acces-err">' + accesEchap(message) + "</p>" : "")
+    + '<form id="acces-form"><label for="acces-id">Identifiant (initiales)</label><input id="acces-id" autocomplete="username" autocapitalize="none" spellcheck="false">'
+    + '<label for="acces-mdp">Mot de passe</label><input id="acces-mdp" type="password" autocomplete="current-password">'
+    + (code ? '<label for="acces-code">Code du téléphone</label><input id="acces-code" inputmode="numeric" autocomplete="one-time-code">' : "")
+    + '<div class="acces-actions"><button type="submit">Se connecter</button><a href="' + accesAdresseRetour() + '">Se connecter par PLATEFORME</a></div></form>');
+  const f = document.getElementById("acces-form"), ci = document.getElementById("acces-id"), cm = document.getElementById("acces-mdp"), cc = document.getElementById("acces-code");
+  if(garde){ ci.value = garde.id || ""; cm.value = garde.mdp || ""; }
+  f.addEventListener("submit", async (ev) => {
+    ev.preventDefault(); const bt = f.querySelector("button"); bt.disabled = true;
+    const id = ci.value.trim(), mdp = cm.value, corps = {identifiant: id, mdp, deux_facteurs: true, poste: accesPoste()};
+    if(cc && cc.value.trim()) corps.code = cc.value.trim();
+    try{
+      const d = await accesCarnet("p_connexion", corps);
+      if(d.code_demande){ accesEcranConnexion("", {code: true, id, mdp}); return; }
+      if(d.poste) accesPoste(d.poste);
+      accesDecider(d, d.jeton);
+    }catch(e){
+      if(e.code === 423 && e.donnees && e.donnees.ferme){ if(e.donnees.poste) accesPoste(e.donnees.poste); accesFerme(e); return; }
+      accesEcranConnexion(e.muet ? "Le service de connexion ne répond pas pour l'instant : réessayez dans un moment." : e.message, {code, id, mdp: code ? mdp : ""});
+    }
+  });
+  const c = code ? cc : ci; if(c) c.focus();
+}
+function accesDecider(d, jeton){
+  const nom = d.personne ? [d.personne.prenom, d.personne.nom].filter(Boolean).join(" ") : "";
+  if(d.provisoire){
+    accesGarder(null);
+    accesCarte('<p class="acces-msg">' + (nom ? accesEchap(nom) + ", votre " : "Votre ") + "mot de passe est encore provisoire. Choisissez d'abord votre mot de passe personnel dans PLATEFORME, puis revenez dans TRENTE.</p>"
+      + '<div class="acces-actions"><a href="' + ACCES.PLATEFORME + '">Ouvrir PLATEFORME</a></div>'); return;
+  }
+  const niveau = Number((d.acces || {})[ACCES.OUTIL]) || 0;
+  try{ sessionStorage.removeItem(ACCES.CLE + ".sso"); }catch(e){}
+  accesGarder({jeton, niveau, le: Date.now(), personne: d.personne || null, contact: d.contact || ""});
+  accesPlage(d.plage);   // lot 10 : avertissements avant la fin de l'accès
+  if(niveau >= 1){ accesOuvrir(niveau, d.personne, false); return; }
+  const sujet = "PLATEFORME — demande d'accès à TRENTE", corps = "Bonjour,\n\nJe souhaite accéder à l'outil TRENTE.\n\n" + nom;
+  accesCarte('<p class="acces-msg">' + (nom ? accesEchap(nom) + " : " : "") + "<b>en attente d'ouverture d'accès.</b><br>Votre compte n'a pas encore accès à TRENTE.</p>"
+    + '<div class="acces-actions">' + (d.contact ? '<a href="mailto:' + encodeURIComponent(d.contact) + "?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(corps) + '">Demander l\'accès par courriel</a>' : "")
+    + '<a href="' + ACCES.PLATEFORME + '">Ouvrir PLATEFORME</a><a href="#" id="acces-autre">Changer de compte</a></div>');
+  const a = document.getElementById("acces-autre"); if(a) a.addEventListener("click", (ev) => { ev.preventDefault(); accesGarder(null); accesEcranConnexion(); });
+}
+async function accesVerifier(){
+  /* en local (fichier ouvert hors ligne) le voile ne joue pas : aucune fonction du serveur n'y est joignable */
+  if(location.protocol === "file:" && !window.ACCES_ESSAI){ document.getElementById("acces-voile").hidden = true; accesMarquerOuvert(); return; }
+  let jeton = null; const m = /[#&]acces=([^&]+)/.exec(location.hash || "");
+  if(m){ try{ jeton = decodeURIComponent(m[1]); }catch(e){ jeton = null; }
+    try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){} }
+  const garde = accesLire();
+  if(!jeton && garde && garde.jeton) jeton = garde.jeton;
+  if(!jeton){ if(!accesParPlateforme()) accesEcranConnexion(); return; }   // 08/12/2026 : connexion unique par PLATEFORME
+  try{ accesDecider(await accesCarnet("p_moi", {jeton}), jeton); }
+  catch(e){
+    if(e.muet){
+      if(garde && garde.jeton === jeton && garde.niveau >= 1 && Date.now() - (garde.le || 0) < ACCES.REPLI_MS){ accesOuvrir(garde.niveau, garde.personne, true); return; }
+      accesCarte('<p class="acces-err">Le service de connexion ne répond pas pour l\'instant.</p><p class="acces-msg">Votre accès ne peut pas être vérifié. Réessayez dans un moment.</p><div class="acces-actions"><button type="button" id="acces-re">Réessayer</button></div>');
+      document.getElementById("acces-re").addEventListener("click", () => { accesCarte('<p class="acces-msg">Vérification de votre accès…</p>'); accesVerifier(); });
+      return;
+    }
+    accesGarder(null);
+    if(e.code === 423 && e.donnees && e.donnees.ferme){ accesFerme(e); return; }   // 08/12/2026 : hors plage
+    if(e.code === 401 && accesParPlateforme()) return;
+    accesEcranConnexion(e.code === 401 ? (e.message || "Connexion expirée, reconnectez-vous.") : e.message);
+  }
+}
+accesVerifier();
+</script>
 
 <header class="tete">
   <div class="marque" aria-label="FIDAL Notaires"><span class="fidal">FIDAL</span><span class="oblique">/</span><span class="notaires">NOTAIRES</span></div>
@@ -191,14 +417,14 @@ footer{max-width:1100px; margin:0 auto; padding:4px 16px 40px; font-size:11.5px;
     <strong>Identifiant client OAuth non renseigné.</strong>
     Ouvre <code>index.html</code> et remplace la valeur de <code>CLIENT_ID</code> par l'identifiant
     créé dans Google Cloud Console (type « Application Web », scope
-    <code>drive.readonly</code>, origine autorisée : l'URL de cette page).
+    <code>drive</code>, origine autorisée : l'URL de cette page).
     Tant que cette valeur est absente, la connexion ne peut pas aboutir.
   </div>
 
   <!-- 1 ------------------------------------------------------------------ -->
   <section class="etape" id="e1">
     <div class="enTete"><span class="rang">1</span><h2>Accès au Drive</h2>
-      <div class="aide">Lecture seule. TRENTE n'écrit jamais dans le Drive.</div></div>
+      <div class="aide">TRENTE crée des dossiers, dépose et renomme des pièces à votre demande. Il ne supprime ni ne déplace rien.</div></div>
     <div class="contenu">
       <div class="ligneControles">
         <button id="btnConnexion">Se connecter à Google Drive</button>
@@ -226,6 +452,10 @@ footer{max-width:1100px; margin:0 auto; padding:4px 16px 40px; font-size:11.5px;
         </div>
         <button id="btnScan">Lire les sous-dossiers</button>
       </div>
+      <div class="ligneControles" style="margin-top:12px">
+        <button class="sec" id="btnNouveauPf">Nouveau portefeuille</button>
+        <button class="sec" id="btnRenommerPf" disabled title="Lisez d'abord un portefeuille">Renommer le portefeuille</button>
+      </div>
       <div class="progression" id="progression" hidden></div>
     </div>
   </section>
@@ -233,13 +463,14 @@ footer{max-width:1100px; margin:0 auto; padding:4px 16px 40px; font-size:11.5px;
   <!-- 3 ------------------------------------------------------------------ -->
   <section class="etape" id="e3" data-inactif="1">
     <div class="enTete"><span class="rang">3</span><h2>Immeubles retenus</h2>
-      <div class="aide">Tout est sélectionné par défaut</div></div>
+      <div class="aide">Glissez des pièces sur la ligne d'un immeuble pour les déposer dans son dossier</div></div>
     <div class="contenu">
       <div class="synthese" id="synthese"></div>
       <div class="filtres">
         <button class="sec" id="btnTout">Tout sélectionner</button>
         <button class="sec" id="btnRien">Tout désélectionner</button>
         <button class="sec" id="btnIncomplets">Ne garder que les incomplets</button>
+        <button id="btnAjouterImm">Ajouter un immeuble</button>
         <label><input type="checkbox" id="fMasquer"> Masquer les immeubles conformes</label>
       </div>
       <div class="cadreTable">
@@ -386,7 +617,10 @@ footer{max-width:1100px; margin:0 auto; padding:4px 16px 40px; font-size:11.5px;
    À RENSEIGNER : identifiant client OAuth Google (Cloud Console)
    ===================================================================== */
 const CLIENT_ID = "82507767087-kr2q7r67r2m4llj6ftldgr4rc2n24gbu.apps.googleusercontent.com";
-const SCOPE = "https://www.googleapis.com/auth/drive.readonly";
+/* 10/12/2026 (JFD : « créer, renommer et glisser depuis TRENTE ») : accès complet au Drive, nécessaire pour
+   renommer des pièces existantes. TRENTE ne supprime ni ne déplace rien ; il crée des dossiers, dépose des pièces
+   et renomme, toujours sur un geste de l'utilisateur. */
+const SCOPE = "https://www.googleapis.com/auth/drive";
 const MIME_DOSSIER = "application/vnd.google-apps.folder";
 const CONCURRENCE = 6;
 
@@ -670,7 +904,7 @@ function lienPaint(insee, nomCommune, r, tab, total, cadre){
 
 /* ---------------------------------------------------------------------- */
 const E = id => document.getElementById(id);
-const etat = { token:null, racine:null, racineNom:null, immeubles:[], modele:"inventaire", journal:[], analyses:{}, plans:{} };
+const etat = { token:null, racine:null, racineNom:null, immeubles:[], modele:"inventaire", journal:[], analyses:{}, plans:{}, ouverts:new Set() };
 
 function noter(msg, voie){
   const t = new Date().toLocaleTimeString("fr-FR");
@@ -694,7 +928,7 @@ function preparerAuth(){
     callback: r => {
       if(r && r.access_token){
         etat.token = r.access_token;
-        E("etatConnexion").textContent = "Connecté en lecture seule.";
+        E("etatConnexion").textContent = "Connecté — lecture, création et renommage.";
         E("btnConnexion").textContent = "Renouveler l'accès";
         activer("e2", true);
         noter("Jeton d'accès obtenu.","oauth");
@@ -854,28 +1088,8 @@ async function nomDossier(id){
 }
 remplirListe("");
 
-/* ---------- 2. scan --------------------------------------------------- */
-function extraireId(v){
-  v = (v||"").trim();
-  const m = v.match(/[-\w]{25,}/);
-  return m ? m[0] : v;
-}
-E("btnScan").onclick = async () => {
-  const id = extraireId(E("racine").value);
-  if(!id){ progresser("Indique l'identifiant du dossier racine."); return; }
-  etat.racine = id; E("btnScan").disabled = true;
-  try{
-    progresser("Lecture des sous-dossiers…");
-    noter(`Scan du dossier racine ${id}.`,"scan");
-    const dossiers = await lister(`'${id}' in parents and mimeType='${MIME_DOSSIER}' and trashed=false`);
-    if(!dossiers.length){
-      progresser("Aucun sous-dossier. Vérifie l'identifiant, et que le dossier t'est bien partagé.");
-      noter("0 sous-dossier trouvé.","scan"); E("btnScan").disabled = false; return;
-    }
-    noter(`${dossiers.length} sous-dossiers.`,"scan");
-
-    let faits = 0;
-    const taches = dossiers.map(d => async () => {
+/* Lecture d'un sous-dossier d'immeuble (scan complet, ou relecture après un dépôt ou un renommage). */
+async function lireImmeuble(d){
       const { numero, libelle } = lireDossier(d.name);
       const enfants = await lister(`'${d.id}' in parents and trashed=false`);
       const sousDossiers = enfants.filter(f => f.mimeType === MIME_DOSSIER);
@@ -899,8 +1113,38 @@ E("btnScan").onclick = async () => {
                  parcelles:l.parcelles };
       }).sort((a,b) => (a.dateActe||"9").localeCompare(b.dateActe||"9"));
 
+  return { numero, libelle, folderId:d.id, nom:d.name, pieces, anomalies, selection:true };
+}
+
+/* ---------- 2. scan --------------------------------------------------- */
+function extraireId(v){
+  v = (v||"").trim();
+  const m = v.match(/[-\w]{25,}/);
+  return m ? m[0] : v;
+}
+E("btnScan").onclick = async () => {
+  const id = extraireId(E("racine").value);
+  if(!id){ progresser("Indique l'identifiant du dossier racine."); return; }
+  etat.racine = id; E("btnScan").disabled = true;
+  try{
+    progresser("Lecture des sous-dossiers…");
+    noter(`Scan du dossier racine ${id}.`,"scan");
+    const dossiers = await lister(`'${id}' in parents and mimeType='${MIME_DOSSIER}' and trashed=false`);
+    if(!dossiers.length){
+      noter("0 sous-dossier trouvé.","scan");
+      const nomVide = await nomDossier(id);
+      if(!nomVide){ progresser("Dossier introuvable. Vérifiez l'identifiant, et que le dossier vous est bien partagé."); E("btnScan").disabled = false; return; }
+      etat.racineNom = nomVide; memoriserDossier(nomVide, id); etat.immeubles = []; etat.analyses = {};
+      progresser(`Portefeuille « ${nomVide} » vide : ajoutez un premier immeuble à l'étape 3.`);
+      dessiner(); activer("e3", true); majBoutonsPf(); E("btnScan").disabled = false; return;
+    }
+    noter(`${dossiers.length} sous-dossiers.`,"scan");
+
+    let faits = 0;
+    const taches = dossiers.map(d => async () => {
+      const im = await lireImmeuble(d);
       faits++; progresser(`Lecture des pièces… ${faits}/${dossiers.length}`);
-      return { numero, libelle, folderId:d.id, nom:d.name, pieces, anomalies, selection:true };
+      return im;
     });
 
     const imm = await enFile(taches);
@@ -915,6 +1159,7 @@ E("btnScan").onclick = async () => {
     const nom = await nomDossier(id);
     etat.racineNom = nom || null;
     if(nom){ memoriserDossier(nom, id); noter(`Dossier « ${nom} » mémorisé dans la liste.`,"dossiers"); }
+    majBoutonsPf();
     etat.analyses = {}; chargerControle(); dessinerAnalyse(); avisRendu();
   }catch(e){
     progresser("La lecture a échoué. Le journal indique la cause.");
@@ -953,7 +1198,10 @@ function dessiner(){
       <td class="ctr"><input type="checkbox" data-k="${k}" ${i.selection ? "checked" : ""}
           aria-label="Retenir l'immeuble ${i.numero || i.libelle}"></td>
       <td class="num">${i.numero || "—"}</td>
-      <td>${echapper(i.libelle)}<div class="puces">${i.pieces.length} pièce(s)</div></td>
+      <td>${echapper(i.libelle)}<div class="puces">${i.pieces.length} pièce(s)
+          <span class="actImm"><button type="button" class="lien" data-pieces="${k}" aria-expanded="${etat.ouverts.has(i.folderId)}">${etat.ouverts.has(i.folderId) ? "Masquer les pièces" : "Voir les pièces"}</button>
+          · <button type="button" class="lien" data-renimm="${k}">Renommer</button>
+          · <button type="button" class="lien" data-depot="${k}">Déposer des pièces</button></span></div></td>
       <td class="ctr">${pastille(i,CODES_TITRE)}</td>
       <td class="ctr">${pastille(i,["EHF"])}</td>
       <td>${Object.entries(puces).map(([t,n]) => {
@@ -963,9 +1211,13 @@ function dessiner(){
       <td class="anom">${i.anomalies.length
             ? echapper(i.anomalies.slice(0,3).join(" · ")) + (i.anomalies.length>3 ? ` · +${i.anomalies.length-3}` : "")
             : ""}</td>`;
+    tr.dataset.k = k;
+    brancherDepot(tr, k);
     tb.appendChild(tr);
+    if(etat.ouverts.has(i.folderId)) tb.appendChild(lignePieces(i, k));
   });
-  tb.querySelectorAll("input[type=checkbox]").forEach(cb => {
+  brancherActionsTableau(tb);
+  tb.querySelectorAll("input[type=checkbox][data-k]").forEach(cb => {
     cb.onchange = () => { etat.immeubles[+cb.dataset.k].selection = cb.checked;
       cb.closest("tr").dataset.sel = cb.checked ? "1" : "0"; synthese();
       /* Les étapes 5 et 6 ne montrent que les immeubles retenus : les redessiner. */
@@ -2463,7 +2715,7 @@ async function lireParClaude(num){
   prog.textContent = `${num} : lecture par Claude en cours — une à trois minutes selon le volume…`;
   noter(`${num} : passe API lancée sur ${pieces.map(p => p.nom).join(", ")}.`, "api");
   try {
-    const r = await fetch("/api/lire", { method: "POST", headers: { "Content-Type": "application/json" },
+    const r = await accesAppel("/api/lire", { method: "POST", headers: { "Content-Type": "application/json" },   // 11/12/2026 : la passe facturée porte la connexion CARNET
       body: JSON.stringify({ token: etat.token, numero: num, pieces }) });
     const j = await r.json().catch(() => ({}));
     if(!r.ok || !j.proposition) throw new Error(j.erreur || ("HTTP " + r.status));
@@ -2898,6 +3150,365 @@ async function inventaireExcel(sel){
   const buf = await wb.xlsx.writeBuffer();
   telecharger(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),
     `${horodatage()} TRENTE inventaire.xlsx`);
+}
+
+/* ======================================================================
+   RANGEMENT DU DRIVE DEPUIS TRENTE (10/12/2026, JFD : « créer, renommer et glisser depuis TRENTE »)
+   Créer un portefeuille et des dossiers d'immeuble, renommer portefeuille, immeubles et pièces,
+   déposer des pièces par glisser-déposer. Rien n'est supprimé ni déplacé.
+   ====================================================================== */
+const MIME_DOSSIER_W = "application/vnd.google-apps.folder";
+
+/* ---------- appels d'écriture ---------- */
+async function driveEcrire(url, methode, corps){
+  const r = await fetch(url, { method: methode,
+    headers: { Authorization: "Bearer " + etat.token, "Content-Type": "application/json; charset=UTF-8" },
+    body: JSON.stringify(corps) });
+  if(!r.ok){
+    const t = await r.text();
+    if(r.status === 401) throw new Error("Session Google expirée : cliquez sur « Renouveler l'accès » à l'étape 1.");
+    if(r.status === 403 && /insufficient|scope|permission/i.test(t))
+      throw new Error("Droit d'écriture refusé : cliquez sur « Renouveler l'accès » à l'étape 1 et acceptez l'accès au Drive (ou vérifiez que vous pouvez modifier ce dossier).");
+    throw new Error(`Drive ${r.status} — ${t.slice(0, 180)}`);
+  }
+  return r.json();
+}
+function creerDossierDrive(nom, parent){
+  const corps = { name: nom, mimeType: MIME_DOSSIER_W };
+  if(parent) corps.parents = [parent];
+  return driveEcrire("https://www.googleapis.com/drive/v3/files?supportsAllDrives=true&fields=id,name", "POST", corps);
+}
+function renommerDrive(id, nom){
+  return driveEcrire(`https://www.googleapis.com/drive/v3/files/${id}?supportsAllDrives=true&fields=id,name`, "PATCH", { name: nom });
+}
+/* Envoi en deux temps (session reprenable), adapté aux titres scannés lourds. */
+async function deposerFichier(fichier, nom, parent){
+  const r = await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&supportsAllDrives=true&fields=id,name", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + etat.token, "Content-Type": "application/json; charset=UTF-8",
+               "X-Upload-Content-Type": fichier.type || "application/octet-stream" },
+    body: JSON.stringify({ name: nom, parents: [parent] }) });
+  if(!r.ok){
+    const t = await r.text();
+    if(r.status === 403) throw new Error("Droit d'écriture refusé : cliquez sur « Renouveler l'accès » à l'étape 1.");
+    throw new Error(`Drive ${r.status} — ${t.slice(0, 160)}`);
+  }
+  const adresse = r.headers.get("Location");
+  if(!adresse) throw new Error("Le Drive n'a pas renvoyé d'adresse d'envoi.");
+  const r2 = await fetch(adresse, { method: "PUT", headers: { "Content-Type": fichier.type || "application/octet-stream" }, body: fichier });
+  if(!r2.ok) throw new Error(`Envoi interrompu (${r2.status}).`);
+  return r2.json();
+}
+
+/* ---------- fenêtre de saisie ---------- */
+function ouvrirBoite(titre, explication, contenuHtml, libelleBouton, init){
+  return new Promise(resolve => {
+    const fond = document.createElement("div");
+    fond.className = "boite-fond";
+    fond.innerHTML = `<div class="boite" role="dialog" aria-modal="true" aria-label="${echapper(titre)}">
+      <h3>${echapper(titre)}</h3>${explication ? `<p class="expl">${explication}</p>` : ""}
+      <form>${contenuHtml}<div class="msg" role="status"></div>
+      <div class="pied"><button type="button" class="sec" data-annuler>Annuler</button><button type="submit">${echapper(libelleBouton)}</button></div></form></div>`;
+    document.body.appendChild(fond);
+    const form = fond.querySelector("form"), msg = fond.querySelector(".msg");
+    const fermer = () => { fond.remove(); document.removeEventListener("keydown", echap); };
+    const echap = e => { if(e.key === "Escape" && !fond.dataset.occupe){ fermer(); resolve(null); } };
+    document.addEventListener("keydown", echap);
+    fond.querySelector("[data-annuler]").onclick = () => { if(!fond.dataset.occupe){ fermer(); resolve(null); } };
+    fond.addEventListener("mousedown", e => { if(e.target === fond && !fond.dataset.occupe){ fermer(); resolve(null); } });
+    form.onsubmit = e => { e.preventDefault(); resolve({ form, msg, fond, fermer }); };
+    if(init) init(form);
+    const premier = form.querySelector("input,select"); if(premier) setTimeout(() => premier.focus(), 30);
+  });
+}
+/* Exécute l'action dans la fenêtre ouverte ; garde la fenêtre et affiche l'erreur en cas d'échec. */
+async function agirDansBoite(b, action){
+  const bouton = b.form.querySelector("button[type=submit]");
+  b.fond.dataset.occupe = "1"; bouton.disabled = true; b.msg.className = "msg ok"; b.msg.textContent = "En cours…";
+  try { await action(t => { b.msg.textContent = t; }); b.fermer(); return true; }
+  catch(e){ b.msg.className = "msg"; b.msg.textContent = e.message; noter("Échec : " + e.message, "drive"); delete b.fond.dataset.occupe; bouton.disabled = false; return false; }
+}
+
+/* ---------- portefeuille ---------- */
+function majBoutonsPf(){
+  const b = E("btnRenommerPf");
+  b.disabled = !etat.racine || !etat.racineNom;
+  b.title = b.disabled ? "Lisez d'abord un portefeuille" : `Portefeuille lu : « ${etat.racineNom} »`;
+}
+E("btnNouveauPf").onclick = async () => {
+  if(!etat.token){ progresser("Connectez-vous d'abord au Drive (étape 1)."); return; }
+  let b = await ouvrirBoite("Nouveau portefeuille",
+    "TRENTE crée le dossier du portefeuille dans le Drive, puis vous ajoutez un dossier par immeuble à l'étape 3.",
+    `<div class="champ-b"><label class="champ" for="npNom">Nom du portefeuille</label><input type="text" id="npNom" placeholder="ex. Audit Logis Métropole — Villeneuve d'Ascq" autocomplete="off"></div>
+     <div class="champ-b"><label class="champ" for="npParent">Dossier où le créer (facultatif)</label><input type="text" id="npParent" placeholder="Identifiant ou adresse du dossier Drive ; vide = Mon Drive" autocomplete="off"></div>`,
+    "Créer le portefeuille");
+  while(b){
+    const nom = b.form.querySelector("#npNom").value.trim();
+    const parent = extraireId(b.form.querySelector("#npParent").value);
+    if(!nom){ b.msg.textContent = "Indiquez le nom du portefeuille."; b = await attendreEnvoi(b); continue; }
+    let cree = null;
+    const ok = await agirDansBoite(b, async () => { cree = await creerDossierDrive(nom, parent || null); });
+    if(ok){
+      noter(`Portefeuille « ${cree.name} » créé (${cree.id}).`, "drive");
+      memoriserDossier(cree.name, cree.id);
+      E("racine").value = cree.id;
+      await E("btnScan").onclick();
+      return;
+    }
+    b = await attendreEnvoi(b);
+  }
+};
+/* Après une erreur, la fenêtre reste ouverte : on attend le prochain clic sur le bouton. */
+function attendreEnvoi(b){
+  return new Promise(resolve => {
+    b.form.onsubmit = e => { e.preventDefault(); resolve(b); };
+    b.fond.querySelector("[data-annuler]").onclick = () => { b.fermer(); resolve(null); };
+  });
+}
+E("btnRenommerPf").onclick = async () => {
+  if(!etat.racine) return;
+  let b = await ouvrirBoite("Renommer le portefeuille", "Le dossier garde son identifiant : les liens et la liste des portefeuilles restent valables.",
+    `<div class="champ-b"><label class="champ" for="rpNom">Nouveau nom</label><input type="text" id="rpNom" value="${echapper(etat.racineNom || "")}" autocomplete="off"></div>`,
+    "Renommer");
+  while(b){
+    const nom = b.form.querySelector("#rpNom").value.trim();
+    if(!nom){ b.msg.textContent = "Indiquez un nom."; b = await attendreEnvoi(b); continue; }
+    const ok = await agirDansBoite(b, async () => { await renommerDrive(etat.racine, nom); });
+    if(ok){ noter(`Portefeuille renommé « ${nom} ».`, "drive"); etat.racineNom = nom; memoriserDossier(nom, etat.racine); majBoutonsPf(); return; }
+    b = await attendreEnvoi(b);
+  }
+};
+
+/* ---------- immeubles ---------- */
+function prochainNumero(){
+  const n = etat.immeubles.map(i => parseInt(i.numero, 10)).filter(x => !isNaN(x));
+  return String((n.length ? Math.max(...n) : 0) + 1).padStart(4, "0");
+}
+async function relireImmeuble(folderId, nom){
+  const ancien = etat.immeubles.find(i => i.folderId === folderId);
+  const im = await lireImmeuble({ id: folderId, name: nom });
+  if(ancien){ im.selection = ancien.selection; Object.assign(ancien, im); }
+  else { etat.immeubles.push(im); etat.immeubles.sort((a, b) => (a.numero || "zzzz").localeCompare(b.numero || "zzzz")); }
+  if(etat.immeubles.length){ activer("e4", true); activer("e5", true); activer("e6", true); }
+  dessiner();
+  return im;
+}
+E("btnAjouterImm").onclick = async () => {
+  if(!etat.racine){ progresser("Lisez ou créez d'abord un portefeuille (étape 2)."); return; }
+  let b = await ouvrirBoite("Ajouter un immeuble",
+    `Un sous-dossier est créé dans « ${echapper(etat.racineNom || "le portefeuille")} », nommé selon le plan de nommage : numéro, un espace, libellé.`,
+    `<div class="ligneControles"><div style="flex:0 0 110px"><label class="champ" for="aiNum">Numéro</label><input type="text" id="aiNum" value="${prochainNumero()}" inputmode="numeric" maxlength="6" autocomplete="off"></div>
+     <div style="flex:1 1 300px"><label class="champ" for="aiLib">Libellé</label><input type="text" id="aiLib" placeholder="ex. Villeneuve d'Ascq — rue du Moulin" autocomplete="off"></div></div>`,
+    "Créer le dossier");
+  while(b){
+    const num = b.form.querySelector("#aiNum").value.trim(), lib = b.form.querySelector("#aiLib").value.trim();
+    if(!/^\d{1,6}$/.test(num)){ b.msg.textContent = "Le numéro doit être composé de chiffres (ex. 0042)."; b = await attendreEnvoi(b); continue; }
+    const numero = num.padStart(4, "0");
+    if(etat.immeubles.some(i => i.numero === numero)){ b.msg.textContent = `L'immeuble ${numero} existe déjà dans ce portefeuille.`; b = await attendreEnvoi(b); continue; }
+    const nom = lib ? `${numero} ${lib}` : numero;
+    let cree = null;
+    const ok = await agirDansBoite(b, async () => { cree = await creerDossierDrive(nom, etat.racine); });
+    if(ok){
+      noter(`Dossier d'immeuble « ${nom} » créé.`, "drive");
+      etat.ouverts.add(cree.id);
+      await relireImmeuble(cree.id, cree.name);
+      progresser(`Immeuble ${numero} ajouté : glissez ses pièces sur sa ligne.`);
+      return;
+    }
+    b = await attendreEnvoi(b);
+  }
+};
+async function renommerImmeuble(k){
+  const im = etat.immeubles[k]; if(!im) return;
+  let b = await ouvrirBoite(`Renommer l'immeuble ${im.numero || ""}`,
+    "Le nom du dossier suit le plan de nommage : numéro, un espace, libellé. Changer le numéro ne renomme pas les pièces déjà rangées.",
+    `<div class="ligneControles"><div style="flex:0 0 110px"><label class="champ" for="riNum">Numéro</label><input type="text" id="riNum" value="${echapper(im.numero || "")}" inputmode="numeric" maxlength="6" autocomplete="off"></div>
+     <div style="flex:1 1 300px"><label class="champ" for="riLib">Libellé</label><input type="text" id="riLib" value="${echapper(im.libelle === "—" ? "" : im.libelle)}" autocomplete="off"></div></div>`,
+    "Renommer");
+  while(b){
+    const num = b.form.querySelector("#riNum").value.trim(), lib = b.form.querySelector("#riLib").value.trim();
+    if(!/^\d{1,6}$/.test(num)){ b.msg.textContent = "Le numéro doit être composé de chiffres."; b = await attendreEnvoi(b); continue; }
+    const numero = num.padStart(4, "0");
+    if(numero !== im.numero && etat.immeubles.some(i => i.numero === numero)){ b.msg.textContent = `L'immeuble ${numero} existe déjà.`; b = await attendreEnvoi(b); continue; }
+    const nom = lib ? `${numero} ${lib}` : numero;
+    const ok = await agirDansBoite(b, async () => { await renommerDrive(im.folderId, nom); });
+    if(ok){
+      noter(`Immeuble renommé « ${nom} »${numero !== im.numero ? ` (ancien numéro ${im.numero} : les analyses mémorisées sous l'ancien numéro ne suivent pas)` : ""}.`, "drive");
+      await relireImmeuble(im.folderId, nom); return;
+    }
+    b = await attendreEnvoi(b);
+  }
+}
+
+/* ---------- pièces ---------- */
+const extension = n => { const m = (n || "").match(/(\.[A-Za-z0-9]{1,5})$/); return m ? m[1].toLowerCase() : ""; };
+/* Nom libre parmi ceux du dossier : 0042OP, puis 0042OP2, 0042OP3… */
+function nomLibre(base, ext, pris){
+  const p = new Set([...pris].map(x => x.toLowerCase()));
+  if(!p.has((base + ext).toLowerCase())) return base + ext;
+  const m = base.match(/^(\d{4}[A-Z]+)(.*)$/); const tete = m ? m[1] : base, queue = m ? m[2] : "";
+  for(let n = 2; n < 100; n++){ const c = tete + n + queue + ext; if(!p.has(c.toLowerCase())) return c; }
+  return base + " " + Date.now() + ext;
+}
+/* Nom proposé selon la fiche OUT 2.1.1 : NNNN + CODE, puis références cadastrales et date lues dans l'ancien nom. */
+function nomPropose(p, im){
+  if(!im.numero || !p.type || p.type === "AUTRE") return null;
+  const l = lirePiece(p.nom, im.numero);
+  if(l.voie === "charte" && !l.anomalies.length) return null;
+  const queue = [...(p.parcelles || []), ...(p.dateActe ? [p.dateActe.replace(/-/g, "")] : [])].join(" ");
+  const base = im.numero + p.type + (queue ? " " + queue : "");
+  return nomLibre(base, extension(p.nom), im.pieces.filter(x => x !== p).map(x => x.nom));
+}
+function lignePieces(im, k){
+  const tr = document.createElement("tr");
+  tr.className = "ligne-pieces";
+  const lignes = im.pieces.map((p, j) => {
+    const prop = nomPropose(p, im);
+    return `<div class="lp"><span class="code${p.source !== "charte" ? " dev" : ""}" title="${echapper(TYPES[p.type] || p.type)}">${echapper(p.type)}</span>
+      <span class="nom">${p.lien ? `<a href="${p.lien}" target="_blank" rel="noopener">${echapper(p.nom)}</a>` : echapper(p.nom)}</span>
+      ${prop ? `<span class="prop">Nom proposé : ${echapper(prop)}</span>` : ""}
+      <span class="act">${prop ? `<button type="button" data-prop="${k}:${j}">Appliquer le nom proposé</button>` : ""}<button type="button" class="sec" data-renp="${k}:${j}">Renommer</button></span></div>`;
+  }).join("");
+  const nbProp = im.pieces.filter(p => nomPropose(p, im)).length;
+  tr.innerHTML = `<td colspan="7"><div class="lp-liste">${lignes || '<span class="puces">Dossier vide : glissez des pièces sur la ligne de l\'immeuble, ou utilisez le bouton ci-dessous.</span>'}</div>
+    <div class="lp-pied"><button type="button" data-depot="${k}">Déposer des pièces…</button>${nbProp > 1 ? `<button type="button" class="sec" data-touteprop="${k}">Appliquer les ${nbProp} noms proposés</button>` : ""}</div></td>`;
+  brancherDepot(tr, k);
+  return tr;
+}
+async function renommerPiece(k, j, nomImpose){
+  const im = etat.immeubles[k], p = im && im.pieces[j]; if(!p) return;
+  const ext = extension(p.nom);
+  const fin = n => (ext && !n.toLowerCase().endsWith(ext)) ? n + ext : n;
+  if(nomImpose){
+    try { await renommerDrive(p.fileId, nomImpose); noter(`Pièce renommée : ${p.nom} → ${nomImpose}`, "drive"); await relireImmeuble(im.folderId, im.nom); }
+    catch(e){ progresser("Renommage impossible : " + e.message); noter("Échec : " + e.message, "drive"); }
+    return;
+  }
+  const options = Object.entries(TYPES).map(([c, l]) => `<option value="${c}"${c === p.type ? " selected" : ""}>${c} — ${echapper(l)}</option>`).join("");
+  let b = await ouvrirBoite("Renommer la pièce", `Nom actuel : ${echapper(p.nom)}. L'extension ${echapper(ext || "")} est conservée.`,
+    `<div class="champ-b"><label class="champ" for="rnCode">Nature (plan de nommage)</label><select id="rnCode"><option value="">— garder le nom saisi —</option>${options}</select></div>
+     <div class="champ-b"><label class="champ" for="rnNom">Nouveau nom</label><input type="text" id="rnNom" value="${echapper(nomPropose(p, im) || p.nom)}" autocomplete="off"></div>`,
+    "Renommer", form => {
+      const champ = form.querySelector("#rnNom"), sel = form.querySelector("#rnCode");
+      sel.onchange = () => { if(sel.value && im.numero){
+        const queue = (p.parcelles || []).join(" ");
+        champ.value = nomLibre(im.numero + sel.value + (queue ? " " + queue : ""), ext, im.pieces.filter(x => x !== p).map(x => x.nom)); } };
+    });
+  while(b){
+    const nom = fin(b.form.querySelector("#rnNom").value.trim());
+    if(!nom || nom === ext){ b.msg.textContent = "Indiquez un nom."; b = await attendreEnvoi(b); continue; }
+    const ok = await agirDansBoite(b, async () => { await renommerDrive(p.fileId, nom); });
+    if(ok){ noter(`Pièce renommée : ${p.nom} → ${nom}`, "drive"); await relireImmeuble(im.folderId, im.nom); return; }
+    b = await attendreEnvoi(b);
+  }
+}
+async function appliquerTousProposes(k){
+  const im = etat.immeubles[k]; if(!im) return;
+  const pris = new Set(im.pieces.map(p => p.nom)); const plan = [];
+  for(const p of im.pieces){
+    const n = nomPropose(p, im); if(!n) continue;
+    pris.delete(p.nom); const libre = nomLibre(n.replace(/\.[A-Za-z0-9]{1,5}$/, ""), extension(p.nom), pris); pris.add(libre);
+    plan.push([p, libre]);
+  }
+  let faits = 0;
+  for(const [p, nom] of plan){
+    try { await renommerDrive(p.fileId, nom); faits++; noter(`Pièce renommée : ${p.nom} → ${nom}`, "drive"); }
+    catch(e){ noter("Échec : " + e.message, "drive"); progresser("Renommage interrompu : " + e.message); break; }
+    progresser(`Renommage selon le plan de nommage… ${faits}/${plan.length}`);
+  }
+  await relireImmeuble(im.folderId, im.nom);
+  progresser(`${faits} pièce(s) renommée(s) dans l'immeuble ${im.numero}.`);
+}
+
+/* ---------- dépôt (glisser-déposer ou choix de fichiers) ---------- */
+async function fichiersDeposes(dt){
+  const out = []; let dossiers = 0;
+  const items = dt.items ? [...dt.items] : [];
+  if(items.length && items[0].webkitGetAsEntry){
+    for(const it of items){ const en = it.webkitGetAsEntry && it.webkitGetAsEntry(); if(en && en.isDirectory){ dossiers++; continue; } const f = it.getAsFile(); if(f) out.push(f); }
+  } else out.push(...dt.files);
+  return { fichiers: out, dossiers };
+}
+function brancherDepot(el, k){
+  el.addEventListener("dragover", e => { if([...(e.dataTransfer.types || [])].includes("Files")){ e.preventDefault(); e.dataTransfer.dropEffect = "copy"; ligneSurvol(el, true); } });
+  el.addEventListener("dragleave", e => { if(!el.contains(e.relatedTarget)) ligneSurvol(el, false); });
+  el.addEventListener("drop", async e => {
+    e.preventDefault(); e.stopPropagation(); ligneSurvol(el, false);
+    const { fichiers, dossiers } = await fichiersDeposes(e.dataTransfer);
+    if(dossiers) noter(`${dossiers} dossier(s) glissé(s) ignoré(s) : déposez les fichiers eux-mêmes.`, "depot");
+    if(fichiers.length) preparerDepot(k, fichiers);
+  });
+}
+function ligneSurvol(el, oui){
+  const tr = el.tagName === "TR" ? el : el.closest("tr");
+  if(tr) tr.classList.toggle("depot-survol", oui);
+}
+/* Le navigateur ne doit jamais ouvrir un PDF lâché à côté d'une ligne (on perdrait la séance). */
+window.addEventListener("dragover", e => { if([...(e.dataTransfer.types || [])].includes("Files")) e.preventDefault(); });
+window.addEventListener("drop", e => { if([...(e.dataTransfer.types || [])].includes("Files")){ e.preventDefault(); progresser("Lâchez les pièces sur la ligne d'un immeuble (étape 3)."); } });
+
+function choisirFichiers(k){
+  const inp = document.createElement("input");
+  inp.type = "file"; inp.multiple = true; inp.accept = ".pdf,.jpg,.jpeg,.png,.tif,.tiff,.doc,.docx,.xls,.xlsx";
+  inp.onchange = () => { if(inp.files.length) preparerDepot(k, [...inp.files]); };
+  inp.click();
+}
+async function preparerDepot(k, fichiers){
+  const im = etat.immeubles[k]; if(!im) return;
+  if(!etat.token){ progresser("Connectez-vous d'abord au Drive (étape 1)."); return; }
+  const options = c => `<option value="">— nom d'origine —</option>` + Object.entries(TYPES).map(([x, l]) => `<option value="${x}"${x === c ? " selected" : ""}>${x} — ${echapper(l)}</option>`).join("");
+  const lignes = fichiers.map((f, n) => {
+    const l = lirePiece(f.name, im.numero);
+    const garder = l.voie === "charte" && l.anomalies.length === 0;
+    const code = garder ? "" : (l.voie !== "inconnu" ? l.code : "");
+    return `<div class="depot-f"><span class="orig">${echapper(f.name)} · ${(f.size / 1048576).toFixed(1).replace(".", ",")} Mo</span>
+      <select data-n="${n}" aria-label="Nature de ${echapper(f.name)}">${options(code)}</select><span class="final" data-final="${n}"></span></div>`;
+  }).join("");
+  const calculer = form => {
+    const pris = new Set(im.pieces.map(p => p.nom)); const noms = [];
+    fichiers.forEach((f, n) => {
+      const c = form.querySelector(`select[data-n="${n}"]`).value;
+      let nom = f.name;
+      if(c && im.numero){ const l = lirePiece(f.name, im.numero); const queue = [...l.parcelles, ...(l.date ? [l.date.replace(/-/g, "")] : [])].join(" ");
+        nom = nomLibre(im.numero + c + (queue ? " " + queue : ""), extension(f.name), pris); }
+      else if(pris.has(nom)) nom = nomLibre(nom.replace(/\.[A-Za-z0-9]{1,5}$/, ""), extension(nom), pris);
+      pris.add(nom); noms.push(nom);
+      form.querySelector(`[data-final="${n}"]`).textContent = "→ " + nom;
+    });
+    return noms;
+  };
+  let b = await ouvrirBoite(`Déposer ${fichiers.length} pièce(s) dans l'immeuble ${im.numero || ""}`,
+    `Dossier « ${echapper(im.nom)} ». Choisissez la nature de chaque pièce : TRENTE la nomme selon le plan de nommage (numéro + code). « Nom d'origine » garde le nom du fichier.`,
+    `<div class="depot-l">${lignes}</div>`, "Déposer dans le Drive", form => {
+      form.querySelectorAll("select[data-n]").forEach(sl => sl.onchange = () => calculer(form));
+      calculer(form);
+    });
+  while(b){
+    const noms = calculer(b.form);
+    const ok = await agirDansBoite(b, async dire => {
+      for(let n = 0; n < fichiers.length; n++){
+        dire(`Envoi ${n + 1}/${fichiers.length} : ${noms[n]}…`);
+        await deposerFichier(fichiers[n], noms[n], im.folderId);
+        noter(`Pièce déposée dans ${im.numero} : ${noms[n]}`, "depot");
+      }
+    });
+    await relireImmeuble(im.folderId, im.nom);
+    if(ok){ progresser(`${fichiers.length} pièce(s) déposée(s) dans l'immeuble ${im.numero}.`); return; }
+    b = await attendreEnvoi(b);
+  }
+}
+
+/* ---------- boutons du tableau ---------- */
+function brancherActionsTableau(tb){
+  tb.querySelectorAll("[data-pieces]").forEach(x => x.onclick = () => {
+    const im = etat.immeubles[+x.dataset.pieces];
+    etat.ouverts.has(im.folderId) ? etat.ouverts.delete(im.folderId) : etat.ouverts.add(im.folderId); dessiner(); });
+  tb.querySelectorAll("[data-renimm]").forEach(x => x.onclick = () => renommerImmeuble(+x.dataset.renimm));
+  tb.querySelectorAll("[data-depot]").forEach(x => x.onclick = () => choisirFichiers(+x.dataset.depot));
+  tb.querySelectorAll("[data-renp]").forEach(x => x.onclick = () => { const [k, j] = x.dataset.renp.split(":").map(Number); renommerPiece(k, j); });
+  tb.querySelectorAll("[data-prop]").forEach(x => x.onclick = () => { const [k, j] = x.dataset.prop.split(":").map(Number);
+    const im = etat.immeubles[k]; x.disabled = true; renommerPiece(k, j, nomPropose(im.pieces[j], im)); });
+  tb.querySelectorAll("[data-touteprop]").forEach(x => x.onclick = () => { x.disabled = true; appliquerTousProposes(+x.dataset.touteprop); });
 }
 </script>
 </body>
